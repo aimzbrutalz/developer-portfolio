@@ -2,7 +2,7 @@
 
 A responsive, accessible personal portfolio for **Manimaran K.**, focused on Java Full-Stack Development.
 
-**Live site:** [https://manimaran.dev ](https://aimzbrutalz.github.io/developer-portfolio/) 
+**Live site:** https://aimzbrutalz.github.io/developer-portfolio/
 **GitHub:** https://github.com/aimzbrutalz
 
 ## Highlights
