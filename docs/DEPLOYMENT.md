@@ -1,45 +1,51 @@
-# GitHub Pages Deployment
+# GitHub Pages deployment
 
-This project deploys through GitHub Actions.
+The site is published directly from the repository root. There is no React build, npm install or generated `dist` folder.
 
-## First-time setup
+## One-time setup
 
-1. Create a public repository named `developer-portfolio` under the GitHub account `aimzbrutalz`.
-2. Add this project and push the `main` branch.
-3. Open repository **Settings → Pages**.
-4. Set **Build and deployment → Source** to **GitHub Actions**.
-5. Open **Actions** and inspect the `Deploy portfolio to GitHub Pages` workflow.
-6. When deployment succeeds, visit `https://aimzbrutalz.github.io/developer-portfolio/`.
+1. Open the repository on GitHub.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+4. Keep the workflow at `.github/workflows/deploy.yml`.
 
-## Git commands
+## Publish an update
 
-From the project directory:
+1. Commit and push changes to `main`.
+2. Open the **Actions** tab.
+3. Open the latest **Deploy portfolio to GitHub Pages** run.
+4. Confirm the Deploy job has completed successfully.
+5. Visit the Pages URL and hard-refresh with Ctrl+Shift+R.
 
-```bash
-git init
-git add .
-git commit -m "Initial portfolio website"
-git branch -M main
-git remote add origin https://github.com/aimzbrutalz/developer-portfolio.git
-git push -u origin main
-```
+You can also run the workflow manually from Actions using **Run workflow**.
 
-If the repository already has a Git history, do not run `git init` or add a second remote. Just commit and push your changes.
+## Custom domain
 
-## Future updates
+The repository includes a `CNAME` file for `manimaran.dev`. In the domain registrar's DNS zone, configure GitHub Pages records:
 
-```bash
-git add .
-git commit -m "Update portfolio content"
-git push
-```
+### Apex domain
 
-Each push to `main` triggers the workflow automatically.
+Create these A records for host `@`:
 
-## Repository rename
+- 185.199.108.153
+- 185.199.109.153
+- 185.199.110.153
+- 185.199.111.153
 
-The Vite base path is set to `/developer-portfolio/` in `vite.config.ts`. If you change the repository name, update that path and redeploy.
+### www subdomain (optional)
 
-## Custom domain (optional)
+Create a CNAME record:
 
-In GitHub repository **Settings → Pages**, configure the custom domain after setting up its DNS records. Enable HTTPS when GitHub makes it available. A custom domain is optional; the default GitHub Pages URL works without payment.
+- Host: `www`
+- Target: `aimzbrutalz.github.io`
+
+Remove conflicting parking records. Do not remove email MX/TXT records. DNS changes may take time to propagate. In **Settings → Pages**, confirm the custom domain and enable **Enforce HTTPS** once GitHub makes it available.
+
+If DNS is not configured yet, the GitHub Pages URL remains available.
+
+## Troubleshooting
+
+- **Workflow not running:** verify the workflow file is on `main` and Pages source is GitHub Actions.
+- **404:** confirm the deployment job succeeded and the repository is public or Pages access is otherwise enabled.
+- **White page / missing CSS:** inspect Network requests. This project uses relative paths such as `./assets/css/styles.css` and `./assets/js/main.js`.
+- **Old content:** hard-refresh, or test in a private window.

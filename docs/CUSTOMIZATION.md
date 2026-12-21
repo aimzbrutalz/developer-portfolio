@@ -1,40 +1,30 @@
-# Customization Guide
+# Customize your portfolio
 
-Most portfolio content is stored in `src/data/portfolio.ts`.
+Edit `index.html` for all portfolio text, links and section content. Edit `assets/css/styles.css` for visual styling and `assets/js/main.js` for theme and navigation behavior.
 
-## Profile
+## Important updates before public sharing
 
-Update your email, LinkedIn URL, location, short introduction and other public profile details in `profile`.
+1. **Email:** replace both occurrences of `hello@example.com` and the visible placeholder text in the Contact section with an email address you want to publish.
+2. **Projects:** add only projects you have actually built. Include a short problem statement, your contribution, technologies used and a working repository/demo link.
+3. **Education:** add your institution, dates and achievements if you want to publish them.
+4. **Skills:** remove any technology you cannot yet explain or use in a practical task.
+5. **Resume:** if you want a resume link, add your PDF under `assets/` and create a link to that exact filename.
+6. **Social profiles:** add LinkedIn or other professional profiles only after confirming the URL.
 
-## Skills
+## Theme colors
 
-Keep only skills you can explain and demonstrate in an interview. Group technologies by language, frontend, backend, and database/tools.
+At the top of `assets/css/styles.css`, edit the CSS custom properties in `:root` (dark theme) and `:root[data-theme="light"]` (light theme).
 
-## Projects
+## Browser title and search preview
 
-For each project, update:
-- `name`
-- `category`
-- `description`
-- `stack`
-- `github`
-- `demo` (leave as an empty string if there is no live demo)
-- `status`
+Update the `<title>`, meta description and Open Graph metadata in the `<head>` of `index.html`.
 
-Use real repository URLs and screenshots. Do not present starter placeholders as completed projects.
+## Keep the site working
 
-## Education and experience
+Keep asset links relative:
 
-Replace college names, dates and descriptions with verified information. If you have not held an internship or job, describe academic and independent projects honestly.
+- `./assets/css/styles.css`
+- `./assets/js/main.js`
+- `./assets/favicon.svg`
 
-## Resume
-
-Place the current PDF at `public/assets/resume.pdf`. Keep the filename unchanged unless you also update `profile.resume`.
-
-## Theme and design
-
-Global colors and layout are defined in `src/styles.css`. Theme variables are at the top under `:root` and `:root[data-theme="light"]`.
-
-## Social links
-
-Update `profile.github` and `profile.linkedin`. The GitHub link is initially set to `https://github.com/aimzbrutalz`.
+This makes the site work from a repository subpath and from a custom-domain root.

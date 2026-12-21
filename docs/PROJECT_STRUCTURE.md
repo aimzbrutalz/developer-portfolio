@@ -1,42 +1,35 @@
-# Project Structure
+# Project structure
 
 ```text
-developer-portfolio/
+.
+├── index.html
+├── CNAME
+├── .nojekyll
+├── assets/
+│   ├── css/
+│   │   └── styles.css
+│   ├── js/
+│   │   └── main.js
+│   └── favicon.svg
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml          # Build and deploy to GitHub Pages
+│       └── deploy.yml
 ├── docs/
 │   ├── INSTALLATION.md
 │   ├── DEPLOYMENT.md
 │   ├── CUSTOMIZATION.md
 │   ├── PROJECT_STRUCTURE.md
-│   ├── CONTACT_FORM.md
-│   └── CONTRIBUTING.md
-├── public/
-│   ├── assets/
-│   │   └── resume.pdf          # Add your own resume here
-│   ├── favicon.svg
-│   └── 404.html
-├── src/
-│   ├── components/
-│   │   └── SectionTitle.tsx
-│   ├── data/
-│   │   └── portfolio.ts        # Editable profile, skills and project content
-│   ├── App.tsx                 # Main page sections and interactions
-│   ├── main.tsx                # React entry point
-│   └── styles.css              # Responsive styling and themes
-├── .gitignore
-├── index.html
-├── package.json
-├── tsconfig*.json
-├── vite.config.ts
+│   └── CONTACT.md
+├── CONTRIBUTING.md
+├── LICENSE
 └── README.md
 ```
 
-## Architecture notes
+## Main files
 
-- Content is separated from presentation in `src/data/portfolio.ts`.
-- `App.tsx` composes the page sections and local interactions.
-- `SectionTitle.tsx` is a reusable presentation component.
-- `styles.css` owns responsive layouts and dark/light theme tokens.
-- GitHub Actions builds `dist/` and publishes it to GitHub Pages.
+- `index.html`: page structure, text, links and metadata.
+- `assets/css/styles.css`: responsive layout, themes and component styling.
+- `assets/js/main.js`: theme persistence, mobile navigation and current year.
+- `.github/workflows/deploy.yml`: automatic GitHub Pages deployment.
+- `CNAME`: custom domain declaration.
+- `docs/`: setup, deployment and maintenance guides.

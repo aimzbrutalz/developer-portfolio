@@ -1,116 +1,61 @@
-# Manimaran K. — Java Full-Stack Developer Portfolio
+# Manimaran K. — Developer Portfolio
 
-A responsive personal portfolio starter for **Manimaran K.**, an MCA student focused on Java Full-Stack Development. Built with React, TypeScript and Vite; deployed for free with GitHub Pages.
+A responsive, accessible personal portfolio for **Manimaran K.**, focused on Java Full-Stack Development.
 
-> Important: Replace all sample/placeholder details in `src/data/portfolio.ts` before sharing this portfolio with recruiters. Only list skills, projects, certifications and experience that are accurate.
+**Live site:** https://manimaran.dev  
+**GitHub:** https://github.com/aimzbrutalz
 
-## Features
+## Highlights
 
-- Premium dark and light themes (theme preference is saved in the browser)
-- Responsive desktop, tablet and mobile layout
-- About, skills, projects, education, experience and contact sections
-- Project category filtering
-- GitHub, LinkedIn, email and resume links
-- SEO metadata and custom favicon
+- Responsive layout for desktop, tablet and mobile
+- Dark and light themes with a saved preference
+- Mobile navigation
+- About, skills, projects, education and contact sections
+- Semantic HTML and keyboard-visible focus states
+- Reduced-motion support
+- No framework, package manager or build step required
 - GitHub Actions deployment to GitHub Pages
-- Reduced-motion accessibility support
 
-## Technology stack
+## Deploy
 
-- React 18
-- TypeScript
-- Vite
-- CSS
-- Lucide React icons
-- GitHub Actions and GitHub Pages
+This repository is configured for GitHub Pages using GitHub Actions.
 
-## Requirements
+1. Open **Settings → Pages** in the repository.
+2. Set **Build and deployment → Source** to **GitHub Actions**.
+3. Push changes to the `main` branch, or manually run the workflow from **Actions**.
+4. Open the deployed URL after the workflow succeeds.
 
-- Node.js 20 or later
-- npm 10 or later
-- Git
-- A GitHub account
+The workflow publishes the repository root as a static site. Relative asset paths allow the site to work at both the repository URL and a custom-domain root.
 
 ## Run locally
 
-```bash
-git clone https://github.com/aimzbrutalz/developer-portfolio.git
-cd developer-portfolio
-npm install
-npm run dev
-```
-
-Open the local URL printed by Vite (normally `http://localhost:5173`).
-
-## Production build
+You can open `index.html` directly in a browser, or start a local server from the repository folder:
 
 ```bash
-npm run build
-npm run preview
+python3 -m http.server 8000
 ```
 
-The production site is generated in the `dist/` directory.
+Then visit http://localhost:8000.
 
-## Deploy to GitHub Pages
+## Customize before sharing
 
-1. Create a **public** GitHub repository named `developer-portfolio` under `aimzbrutalz`.
-2. Push this project to the `main` branch.
-3. In the repository, open **Settings → Pages**.
-4. Under **Build and deployment → Source**, choose **GitHub Actions**.
-5. The workflow in `.github/workflows/deploy.yml` will build and deploy the site whenever you push to `main`.
-6. Open the **Actions** tab and wait for the `Deploy portfolio to GitHub Pages` workflow to finish successfully.
-7. Your site URL will be `https://aimzbrutalz.github.io/developer-portfolio/`.
+See [docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md) for the content that should be personalized. In particular:
 
-The Vite base path is configured for this exact repository name. If you rename the repository, update `base` in `vite.config.ts` to `"/NEW-REPOSITORY-NAME/"`.
+- Replace the example email address in `index.html`.
+- Add verified project descriptions and repository links.
+- Update education details if you want to show your institution and dates.
+- Add a real resume PDF only after placing it in the assets folder and linking it.
+- Update skills to reflect tools you can confidently discuss.
 
-## Personalize your portfolio
+## Project documentation
 
-Edit `src/data/portfolio.ts`:
-
-- `profile`: name, professional summary, location, email, GitHub, LinkedIn and resume path
-- `skills`: skill categories and technologies you can confidently discuss
-- `projects`: project names, descriptions, stacks, GitHub URLs and optional live demos
-- `education`: college, qualification, dates and coursework
-- `experience`: internships, training and practical project experience
-- `certifications`: completed, verifiable certifications only
-
-## Add your resume
-
-1. Export your resume as a PDF.
-2. Save it as `public/assets/resume.pdf`.
-3. The Resume button links to that file automatically.
-4. Commit and push the file.
-
-Do not commit private information that you do not want publicly available.
-
-## Contact links
-
-The current contact section uses a `mailto:` link; it does not submit data to a server. Update `profile.email` and `profile.linkedin` in `src/data/portfolio.ts`.
-
-If you later add a contact form, use a provider such as Formspree or your own backend. Follow `docs/CONTACT_FORM.md`. Never put secret API keys in frontend code or a public repository.
-
-## Documentation
-
-- [Installation](docs/INSTALLATION.md)
-- [Deployment](docs/DEPLOYMENT.md)
-- [Customization](docs/CUSTOMIZATION.md)
+- [Installation and local preview](docs/INSTALLATION.md)
+- [GitHub Pages deployment](docs/DEPLOYMENT.md)
+- [Content customization](docs/CUSTOMIZATION.md)
 - [Project structure](docs/PROJECT_STRUCTURE.md)
-- [Contact form](docs/CONTACT_FORM.md)
-- [Contributing](docs/CONTRIBUTING.md)
-
-## Troubleshooting
-
-- **404 after deployment:** Confirm Pages source is set to GitHub Actions and check the Actions workflow.
-- **Blank page/assets missing:** Verify `base` in `vite.config.ts` matches the repository name and use relative asset references or `import.meta.env.BASE_URL`.
-- **Workflow dependency installation fails:** Check the Node.js version and dependency versions, then rerun the workflow. You can generate and commit `package-lock.json` locally with `npm install` for reproducible installs.
-- **Resume link fails:** Confirm the file exists at `public/assets/resume.pdf` and the filename is exactly `resume.pdf`.
-- **Changes are not visible:** Wait for the workflow to finish, then hard-refresh the browser.
+- [Contact section](docs/CONTACT.md)
+- [Contributing](CONTRIBUTING.md)
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
-
-## Author
-
-**Manimaran K.**  
-GitHub: https://github.com/aimzbrutalz
+MIT — see [LICENSE](LICENSE).
